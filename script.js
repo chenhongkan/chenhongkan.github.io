@@ -23,11 +23,11 @@ const translations = {
   }
 };
 
-const STORAGE_KEY = "preferred-language-v2";
 const DEFAULT_LANGUAGE = "en";
 
 const navTargets = {
   zh: {
+    siteTitle: "#about",
     navAbout: "#about",
     navNews: "#news",
     navPublications: "#publications",
@@ -36,6 +36,7 @@ const navTargets = {
     navEducation: "#education"
   },
   en: {
+    siteTitle: "#about-en",
     navAbout: "#about-en",
     navNews: "#news-en",
     navPublications: "#publications-en",
@@ -47,7 +48,7 @@ const navTargets = {
 
 const button = document.querySelector("[data-lang-toggle]");
 const blocks = document.querySelectorAll("[data-lang-content]");
-let currentLang = localStorage.getItem(STORAGE_KEY) || DEFAULT_LANGUAGE;
+let currentLang = DEFAULT_LANGUAGE;
 
 function applyLanguage(lang) {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -62,7 +63,6 @@ function applyLanguage(lang) {
     }
   });
   button.textContent = lang === "zh" ? "EN" : "中文";
-  localStorage.setItem(STORAGE_KEY, lang);
 }
 
 button.addEventListener("click", () => {
